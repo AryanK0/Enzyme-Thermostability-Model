@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   enzyme-thermostability-ai:
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: enzyme_ai_platform
     ports:
       - "5000:5000"
