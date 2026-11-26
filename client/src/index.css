@@ -1,16 +1,13 @@
-/* Custom styles and brand animations for EnzymeThermostability AI */
+/* Bioluminescent Biotech Dark Studio — EnzymeThermostability AI */
 
 :root {
-  --brand-white: #FFFFFF;
-  --brand-orange: #EF5F18;
-  --brand-orange-hover: #D84E09;
-  --brand-orange-light: #FFF3EB;
-  --brand-indigo: #261A66;
-  --brand-indigo-dark: #1C1250;
-  --brand-indigo-light: #3A2C8A;
-  --brand-indigo-subtle: #F2F1FA;
-  --brand-canvas: #F5F6FC;
-  --brand-border: #E2E5F2;
+  --color-void: #07090E;
+  --color-obsidian: #0C0F17;
+  --color-surface: #121624;
+  --color-surface-raised: #181E30;
+  --color-flame: #FF6B4A;
+  --color-aurora: #00D2B4;
+  --color-electric: #38BDF8;
 }
 
 *, *::before, *::after {
@@ -18,102 +15,159 @@
 }
 
 html, body {
-  overflow-x: hidden;
-  background-color: var(--brand-canvas);
-  color: var(--brand-indigo);
+  background-color: #07090E;
+  color: #F1F5F9;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
-/* Custom sleek scrollbar */
+/* Custom dark neon scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #ECEEF8;
+  background: #0A0D15;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4C8E2;
+  background: #232A40;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-orange);
+  background: #00D2B4;
 }
 
-/* Glassmorphism surfaces */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 229, 242, 0.9);
+/* Background Atmospheric Mesh Lighting */
+.ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 210, 180, 0.08) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 70%);
+  filter: blur(80px);
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(255, 107, 74, 0.07) 0%, rgba(129, 140, 248, 0.04) 45%, transparent 70%);
+  filter: blur(80px);
+  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
 }
 
-.glass-indigo {
-  background: rgba(38, 26, 102, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.08); }
+  100% { transform: translate(-30px, 50px) scale(0.95); }
 }
 
-/* Glowing buttons */
-.btn-orange-glow {
-  background-color: #EF5F18;
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px 0 rgba(239, 95, 24, 0.35);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+/* Glass Card Surfaces */
+.glass-card {
+  background: rgba(18, 22, 36, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.btn-orange-glow:hover {
-  background-color: #D84E09;
-  box-shadow: 0 6px 20px 0 rgba(239, 95, 24, 0.45);
-  transform: translateY(-1px);
-}
-.btn-orange-glow:active {
-  transform: translateY(0);
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 48px -8px rgba(0, 0, 0, 0.6);
 }
 
-.btn-indigo-glow {
-  background-color: #261A66;
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px 0 rgba(38, 26, 102, 0.28);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn-indigo-glow:hover {
-  background-color: #1C1250;
-  box-shadow: 0 6px 20px 0 rgba(38, 26, 102, 0.38);
-  transform: translateY(-1px);
-}
-
-/* Card hover animation */
-.card-hover-effect {
+.glass-card-interactive {
+  background: rgba(18, 22, 36, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.card-hover-effect:hover {
+.glass-card-interactive:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px -4px rgba(38, 26, 102, 0.12), 0 4px 12px -2px rgba(38, 26, 102, 0.06);
+  border-color: rgba(0, 210, 180, 0.4);
+  box-shadow: 0 12px 36px -4px rgba(0, 210, 180, 0.12), 0 0 20px rgba(0, 210, 180, 0.08);
 }
 
-/* Badge styles */
-.badge-orange {
-  background-color: #FFF3EB;
-  color: #EF5F18;
-  border: 1px solid rgba(239, 95, 24, 0.25);
+/* Glowing Aurora Gradient Buttons */
+.btn-aurora {
+  background: linear-gradient(135deg, #00D2B4 0%, #06B6D4 50%, #3B82F6 100%);
+  color: #061118;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0, 210, 180, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-aurora:hover {
+  box-shadow: 0 6px 28px rgba(0, 210, 180, 0.55);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
-.badge-indigo {
-  background-color: #F2F1FA;
-  color: #261A66;
-  border: 1px solid rgba(38, 26, 102, 0.15);
+.btn-flame {
+  background: linear-gradient(135deg, #FF6B4A 0%, #F59E0B 100%);
+  color: #1A0803;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255, 107, 74, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-flame:hover {
+  box-shadow: 0 6px 28px rgba(255, 107, 74, 0.55);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
-/* Monospace numerals */
+/* Subtle Shimmer & Border Beam */
+.shimmer-text {
+  background: linear-gradient(90deg, #F8FAFC 0%, #CBD5E1 40%, #00D2B4 70%, #F8FAFC 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 8s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Monospace Numerals */
 .num-font {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Gradient highlight bars */
-.gradient-bar {
-  background: linear-gradient(90deg, #261A66 0%, #EF5F18 100%);
+/* Radiant badges */
+.badge-aurora {
+  background: rgba(0, 210, 180, 0.12);
+  color: #5EEAD4;
+  border: 1px solid rgba(0, 210, 180, 0.3);
+}
+
+.badge-flame {
+  background: rgba(255, 107, 74, 0.12);
+  color: #FFA07A;
+  border: 1px solid rgba(255, 107, 74, 0.3);
+}
+
+.badge-electric {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }

@@ -1,60 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23EF5F18'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300D2B4'><circle cx='12' cy='12' r='3'/><path d='M12 2a10 10 0 0 0-7.07 17.07l1.41-1.41A8 8 0 1 1 12 4V2z' fill='%23FF6B4A'/><path d='M12 22a10 10 0 0 0 7.07-17.07l-1.41 1.41A8 8 0 1 1 12 20v2z' fill='%2300D2B4'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EnzymeThermostability AI — Structure-Aware Biocatalyst Predictor</title>
+    <title>EnzymeThermostability AI — Structure-Aware Biocatalyst Engineering Platform</title>
 
-    <!-- Premium Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS with User Palette (#FFFFFF, #EF5F18, #261A66) -->
+    <!-- Tailwind CSS with Luxury Dark Biotech Palette -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             colors: {
-              brand: {
-                white: '#FFFFFF',
-                orange: '#EF5F18',
-                'orange-hover': '#D84E09',
-                'orange-light': '#FFF3EB',
-                'orange-glow': 'rgba(239, 95, 24, 0.25)',
-                indigo: '#261A66',
-                'indigo-dark': '#1C1250',
-                'indigo-deep': '#140C3D',
-                'indigo-light': '#3A2C8A',
-                'indigo-subtle': '#F2F1FA',
-                'indigo-glow': 'rgba(38, 26, 102, 0.2)',
-                canvas: '#F5F6FC',
-                surface: '#FFFFFF',
-                border: '#E2E5F2',
-                'border-focus': '#EF5F18'
+              void: '#07090E',
+              obsidian: '#0C0F17',
+              surface: '#121624',
+              'surface-raised': '#181E30',
+              'surface-hover': '#1E253C',
+              flame: {
+                DEFAULT: '#FF6B4A',
+                glow: 'rgba(255, 107, 74, 0.35)',
+                light: '#FFA07A',
+                dark: '#E04E2B'
+              },
+              aurora: {
+                DEFAULT: '#00D2B4',
+                glow: 'rgba(0, 210, 180, 0.35)',
+                light: '#5EEAD4',
+                dark: '#0D9488'
+              },
+              electric: {
+                DEFAULT: '#38BDF8',
+                glow: 'rgba(56, 189, 248, 0.35)'
+              },
+              violet: {
+                DEFAULT: '#818CF8',
+                glow: 'rgba(129, 140, 248, 0.35)'
               }
             },
             fontFamily: {
-              sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
               mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
             },
             boxShadow: {
-              'card': '0 4px 20px -2px rgba(38, 26, 102, 0.06), 0 2px 6px -1px rgba(38, 26, 102, 0.04)',
-              'card-hover': '0 12px 30px -4px rgba(38, 26, 102, 0.12), 0 4px 12px -2px rgba(38, 26, 102, 0.06)',
-              'pill-orange': '0 4px 14px 0 rgba(239, 95, 24, 0.35)',
-              'pill-indigo': '0 4px 14px 0 rgba(38, 26, 102, 0.3)',
-              'glow': '0 0 25px rgba(239, 95, 24, 0.25)'
+              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
+              'glass-hover': '0 16px 48px 0 rgba(0, 0, 0, 0.65)',
+              'flame-glow': '0 0 25px rgba(255, 107, 74, 0.4)',
+              'aurora-glow': '0 0 25px rgba(0, 210, 180, 0.4)',
+              'electric-glow': '0 0 25px rgba(56, 189, 248, 0.4)'
             }
           }
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-xT0rhBwD.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dp4J-6a4.css">
+    <script type="module" crossorigin src="/assets/index-BEascbfW.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Rv83TQ5D.css">
   </head>
-  <body class="bg-[#F5F6FC] text-[#261A66] font-sans antialiased min-h-screen selection:bg-[#EF5F18] selection:text-white">
+  <body class="bg-[#07090E] text-slate-100 font-sans antialiased min-h-screen selection:bg-[#00D2B4]/30 selection:text-[#5EEAD4]">
     <div id="root"></div>
   </body>
 </html>
