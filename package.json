@@ -1,0 +1,25 @@
+{
+  "name": "enzyme-operational-thermostability-ai",
+  "version": "1.0.0",
+  "description": "A Structure-Aware Protein Language Model for Predicting Operational Thermostability of Industrial Enzymes",
+  "author": "Manvi Jain, Sneha Bansal, Khusboo Gaur",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "vercel-build": "cd client && npm install && npm run build",
+    "curate": "python data/curate_dataset.py",
+    "train": "python ml_model/train.py",
+    "benchmark": "python ml_model/benchmark.py",
+    "predict": "python ml_model/predict.py"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.1",
+    "morgan": "^1.10.0"
+  }
+}

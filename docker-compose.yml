@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  enzyme-thermostability-ai:
+    build: .
+    container_name: enzyme_ai_platform
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - PYTHON_BIN=python3
+    restart: unless-stopped
