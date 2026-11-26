@@ -1,173 +1,119 @@
-/* Hallmark · shape: workbench · genre: modern-minimal · theme: Rim (deal 2/3, seed structure-aware-protein-language-model-20f4) · job: try · draw: 20f4
- * hero: ledge · nav: edge-aligned · footer: mast · imagery: the product · signature: cross-attention saliency & dual-head operational thermostability instrument
- * axes: dark/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P9 H9 E9 S9 R8 V9 · weakest: H, grounded in full-width hairline grid and precision telemetry readout */
-@import url("./tokens.css");
-@import url("./base.css");
+/* Custom styles and brand animations for EnzymeThermostability AI */
 
-/* Precision Instrument Components for Rim */
-.instrument-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-md);
-}
-
-.hairline-box {
-  background: var(--color-paper-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: 0;
-  position: relative;
+:root {
+  --brand-white: #FFFFFF;
+  --brand-orange: #EF5F18;
+  --brand-orange-hover: #D84E09;
+  --brand-orange-light: #FFF3EB;
+  --brand-indigo: #261A66;
+  --brand-indigo-dark: #1C1250;
+  --brand-indigo-light: #3A2C8A;
+  --brand-indigo-subtle: #F2F1FA;
+  --brand-canvas: #F5F6FC;
+  --brand-border: #E2E5F2;
 }
 
-.hairline-box-sunk {
-  background: var(--color-paper-3);
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: 0;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-/* Corner ticks for scientific instrument frames */
-.ticks {
-  position: relative;
-}
-.ticks::before, .ticks::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 0 solid var(--color-muted);
-  pointer-events: none;
-  z-index: var(--z-raised);
-}
-.ticks::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1px 0 0 1px;
-}
-.ticks::after {
-  right: -1px;
-  bottom: -1px;
-  border-width: 0 1px 1px 0;
+html, body {
+  overflow-x: hidden;
+  background-color: var(--brand-canvas);
+  color: var(--brand-indigo);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
-/* Buttons adhering to Floor: zero radius, no transition: all */
-.btn-rim {
-  border-radius: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  padding: var(--space-xs) var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  transition-property: background-color, border-color, color;
-  transition-duration: var(--dur-short);
-  transition-timing-function: var(--ease-out);
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ECEEF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C8E2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-orange);
 }
 
-.btn-rim:hover {
-  background: var(--color-paper-2);
-  border-color: var(--color-muted-2);
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 229, 242, 0.9);
 }
 
-.btn-rim:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.glass-indigo {
+  background: rgba(38, 26, 102, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.btn-rim-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-weight: 500;
+/* Glowing buttons */
+.btn-orange-glow {
+  background-color: #EF5F18;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px 0 rgba(239, 95, 24, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-orange-glow:hover {
+  background-color: #D84E09;
+  box-shadow: 0 6px 20px 0 rgba(239, 95, 24, 0.45);
+  transform: translateY(-1px);
+}
+.btn-orange-glow:active {
+  transform: translateY(0);
 }
 
-.btn-rim-primary:hover {
-  background: color-mix(in oklch, var(--color-accent) 85%, black);
-  border-color: color-mix(in oklch, var(--color-accent) 85%, black);
+.btn-indigo-glow {
+  background-color: #261A66;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px 0 rgba(38, 26, 102, 0.28);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-indigo-glow:hover {
+  background-color: #1C1250;
+  box-shadow: 0 6px 20px 0 rgba(38, 26, 102, 0.38);
+  transform: translateY(-1px);
 }
 
-.btn-rim-secondary {
-  background: transparent;
-  border-color: var(--color-accent-2);
-  color: var(--color-accent-2);
+/* Card hover animation */
+.card-hover-effect {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -4px rgba(38, 26, 102, 0.12), 0 4px 12px -2px rgba(38, 26, 102, 0.06);
 }
 
-.btn-rim-secondary:hover {
-  background: color-mix(in oklch, var(--color-accent-2) 15%, transparent);
+/* Badge styles */
+.badge-orange {
+  background-color: #FFF3EB;
+  color: #EF5F18;
+  border: 1px solid rgba(239, 95, 24, 0.25);
 }
 
-/* Form inputs */
-.input-rim {
-  border-radius: 0;
-  background: var(--color-paper-3);
-  border: var(--rule-hair) solid var(--color-rule);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  padding: var(--space-xs) var(--space-sm);
-  outline: none;
-  transition-property: border-color;
-  transition-duration: var(--dur-short);
-  transition-timing-function: var(--ease-out);
+.badge-indigo {
+  background-color: #F2F1FA;
+  color: #261A66;
+  border: 1px solid rgba(38, 26, 102, 0.15);
 }
 
-.input-rim:focus {
-  border-color: var(--color-accent);
-}
-
-.input-rim:focus-visible {
-  outline: 2px solid var(--color-focus);
-}
-
-.input-mono {
-  font-family: var(--font-outlier);
+/* Monospace numerals */
+.num-font {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Measurements as figures */
-.measure-display {
-  font-family: var(--font-outlier);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--text-display-s);
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
-}
-
-.measure-unit {
-  font-size: 0.5em;
-  color: var(--color-muted);
-  font-family: var(--font-body);
-  margin-left: var(--space-2xs);
-}
-
-/* Tags / Badges in Hallmark: untracked, body face, zero radius, muted background */
-.tag-rim {
-  border-radius: 0;
-  font-size: var(--text-xs);
-  padding: var(--space-3xs) var(--space-xs);
-  font-family: var(--font-body);
-  font-weight: 500;
-  border: var(--rule-hair) solid var(--color-rule);
-  background: var(--color-paper-3);
-  color: var(--color-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-.tag-rim-accent {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.tag-rim-sky {
-  border-color: var(--color-accent-2);
-  color: var(--color-accent-2);
+/* Gradient highlight bars */
+.gradient-bar {
+  background: linear-gradient(90deg, #261A66 0%, #EF5F18 100%);
 }

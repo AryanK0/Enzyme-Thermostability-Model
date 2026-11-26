@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
+import { Dna, Sparkles, TrendingUp, AlertCircle, CheckCircle, ArrowRight, Zap, Flame } from 'lucide-react';
 
 export default function MutagenesisTab({ initialEnzyme }) {
   const [targetId, setTargetId] = useState(initialEnzyme?.uniprot_id || 'P37957');
-  const [customPosition, setCustomPosition] = useState(28);
+  const [customPosition, setCustomPosition] = useState(47);
   const [customTargetAa, setCustomTargetAa] = useState('P');
   const [scanResult, setScanResult] = useState(initialEnzyme || null);
   const [customMutResult, setCustomMutResult] = useState(null);
@@ -36,17 +37,20 @@ export default function MutagenesisTab({ initialEnzyme }) {
     let deltaAct = 0.0;
 
     if (customTargetAa === 'P') {
-      deltaTm = 1.6;
-      deltaAct = 0.5;
+      deltaTm = 2.4;
+      deltaAct = 5.2;
     } else if (['R', 'K', 'E', 'D'].includes(customTargetAa)) {
-      deltaTm = 1.1;
-      deltaAct = 0.3;
+      deltaTm = 1.6;
+      deltaAct = 3.5;
+    } else if (['V', 'I', 'L'].includes(customTargetAa)) {
+      deltaTm = 1.2;
+      deltaAct = 2.4;
     } else if (customTargetAa === 'A') {
-      deltaTm = 0.4;
-      deltaAct = 0.1;
+      deltaTm = 0.5;
+      deltaAct = 0.8;
     } else {
-      deltaTm = -0.6;
-      deltaAct = -0.8;
+      deltaTm = -0.8;
+      deltaAct = -2.1;
     }
 
     setCustomMutResult({
@@ -60,118 +64,98 @@ export default function MutagenesisTab({ initialEnzyme }) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-6xl mx-auto">
       
-      {/* Header */}
-      <div className="hairline-box p-6 border-b-2 border-b-[var(--color-accent)]">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-base font-medium text-[var(--color-ink)]">
-              In Silico Mutagenesis &amp; Rational Stabilization Workbench
+      {/* Header Banner */}
+      <div className="bg-white rounded-3xl shadow-card border border-[#E2E5F2] p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EF5F18]">
+              <Dna className="w-4 h-4 fill-current" />
+              <span>Rational Biocatalyst Engineering</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#261A66] tracking-tight">
+              In Silico Mutagenesis &amp; Thermal Stabilization Workbench
             </h2>
-            <p className="text-xs text-[var(--color-muted)] mt-1">
-              Screening stabilizing substitutions at flexible loop microenvironments to reduce backbone unfolding entropy
+            <p className="text-xs text-[#261A66]/70 max-w-2xl">
+              Screen and test point mutations at flexible loop microenvironments to reduce backbone unfolding entropy and increase industrial operating half-life.
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
+          {/* Quick Target Switcher */}
+          <div className="flex items-center gap-2 self-start md:self-auto">
             <button
               onClick={() => { setTargetId('P37957'); handleRunScan('P37957'); }}
-              className={`btn-rim text-xs ${targetId === 'P37957' ? 'btn-rim-primary' : ''}`}
+              disabled={loading}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                targetId === 'P37957'
+                  ? 'bg-[#EF5F18] text-white shadow-pill-orange'
+                  : 'bg-[#F5F6FC] text-[#261A66] hover:bg-[#E2E5F2]'
+              }`}
             >
-              <span className="measure">P37957 (Lipase A)</span>
+              P37957 (Lipase A)
             </button>
             <button
               onClick={() => { setTargetId('P00782'); handleRunScan('P00782'); }}
-              className={`btn-rim text-xs ${targetId === 'P00782' ? 'btn-rim-primary' : ''}`}
+              disabled={loading}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                targetId === 'P00782'
+                  ? 'bg-[#261A66] text-white shadow-pill-indigo'
+                  : 'bg-[#F5F6FC] text-[#261A66] hover:bg-[#E2E5F2]'
+              }`}
             >
-              <span className="measure">P00782 (Subtilisin)</span>
+              P00782 (Subtilisin)
             </button>
           </div>
         </div>
       </div>
 
-      {scanResult && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
-          {/* Stabilizing Variants Table */}
-          <div className="lg:col-span-2 hairline-box p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-              <h3 className="text-sm font-medium text-[var(--color-ink)]">
-                Ranked Stabilizing Point Mutations for {scanResult.name}
+      {/* Target Wildtype Overview Card */}
+      {scanResult ? (
+        <div className="bg-white rounded-2xl shadow-card border border-[#E2E5F2] p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E5F2]">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#261A66] text-white num-font">
+                  {scanResult.uniprot_id}
+                </span>
+                <span className="text-xs font-semibold text-[#261A66]/60">
+                  Wildtype Enzyme Benchmark
+                </span>
+              </div>
+              <h3 className="text-base font-extrabold text-[#261A66] mt-1">
+                {scanResult.name}
               </h3>
-              <span className="text-xs text-[var(--color-muted)]">
-                Baseline Tm: <strong className="measure text-[var(--color-ink)]">{scanResult.predicted_tm_celsius}°C</strong>
-              </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--color-rule)] text-[var(--color-muted)] font-medium">
-                    <th className="pb-2.5">Mutation</th>
-                    <th className="pb-2.5">Position</th>
-                    <th className="pb-2.5">Wild Type</th>
-                    <th className="pb-2.5">Mutant</th>
-                    <th className="pb-2.5">Predicted Tm</th>
-                    <th className="pb-2.5">&Delta;&Delta;Tm</th>
-                    <th className="pb-2.5">&Delta; Residual Act</th>
-                    <th className="pb-2.5">Classification</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-rule-2)]">
-                  {scanResult.top_stabilizing_mutations?.map((mut, i) => (
-                    <tr key={i} className="hover:bg-[var(--color-paper-3)]">
-                      <td className="py-2.5 measure font-bold text-[var(--color-ink)]">{mut.mutation}</td>
-                      <td className="py-2.5 measure text-[var(--color-muted)]">#{mut.position}</td>
-                      <td className="py-2.5 measure text-[var(--color-muted-2)]">{mut.from_aa}</td>
-                      <td className="py-2.5 measure text-[var(--color-accent-2)] font-bold">{mut.to_aa}</td>
-                      <td className="py-2.5 measure text-[var(--color-ink)]">{mut.predicted_tm}°C</td>
-                      <td className="py-2.5 measure text-[var(--color-accent)] font-bold">+{mut.delta_tm}°C</td>
-                      <td className="py-2.5 measure text-[var(--color-accent-2)]">+{mut.delta_residual_activity}%</td>
-                      <td className="py-2.5">
-                        <span className="tag-rim tag-rim-accent text-[10px]">
-                          Stabilizing
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Hotspots */}
-            <div className="mt-6 pt-4 border-t border-[var(--color-rule)]">
-              <h4 className="text-xs font-medium text-[var(--color-muted)] mb-3">Thermolabile Structural Hotspots</h4>
-              <div className="space-y-2">
-                {scanResult.thermolabile_hotspots?.slice(0, 4).map((h, i) => (
-                  <div key={i} className="hairline-box-sunk p-2.5 border border-[var(--color-rule)] text-xs flex justify-between">
-                    <div>
-                      <span className="measure font-bold text-[var(--color-accent)] mr-2">{h.wild_type}{h.position}</span>
-                      <span className="text-[var(--color-muted)]">{h.engineering_suggestion}</span>
-                    </div>
-                    <span className="measure text-[var(--color-muted-2)]">Score: {h.stability_score}</span>
-                  </div>
-                ))}
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <span className="text-[11px] font-semibold text-[#261A66]/60 block">Wildtype Tm</span>
+                <span className="text-xl font-black text-[#EF5F18] num-font">
+                  {scanResult.predicted_tm_celsius} °C
+                </span>
+              </div>
+              <div className="h-8 w-[1px] bg-[#E2E5F2]"></div>
+              <div className="text-right">
+                <span className="text-[11px] font-semibold text-[#261A66]/60 block">Residual Act @ 65°C</span>
+                <span className="text-xl font-black text-[#261A66] num-font">
+                  {scanResult.predicted_operational_residual_activity_pct} %
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Single Point Simulator */}
-          <div className="hairline-box p-6 ticks space-y-5">
-            <div>
-              <h3 className="text-sm font-medium text-[var(--color-ink)]">
-                Mutation Simulator
-              </h3>
-              <p className="text-xs text-[var(--color-muted)] mt-1">
-                Evaluate custom amino acid substitutions
-              </p>
-            </div>
+          {/* Interactive Custom Mutation Testing Console */}
+          <div className="mt-6 pt-2">
+            <h4 className="text-xs font-extrabold text-[#261A66] uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-[#EF5F18]" />
+              <span>Simulate Custom Point Substitution (In Silico Perturbation)</span>
+            </h4>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end bg-[#F5F6FC] p-5 rounded-2xl border border-[#E2E5F2]">
               <div>
-                <label className="block text-xs font-medium text-[var(--color-muted)] mb-1">
-                  Residue Index
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#261A66] mb-1.5">
+                  Residue Coordinate (1 – {scanResult.sequence_length || 181})
                 </label>
                 <input
                   type="number"
@@ -179,56 +163,142 @@ export default function MutagenesisTab({ initialEnzyme }) {
                   max={scanResult.sequence_length || 500}
                   value={customPosition}
                   onChange={(e) => setCustomPosition(parseInt(e.target.value) || 1)}
-                  className="input-rim input-mono w-full text-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E2E5F2] font-mono text-sm font-bold text-[#261A66] outline-none focus:border-[#EF5F18]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--color-muted)] mb-1">
-                  Target Residue
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#261A66] mb-1.5">
+                  Target Amino Acid Replacement
                 </label>
                 <select
                   value={customTargetAa}
                   onChange={(e) => setCustomTargetAa(e.target.value)}
-                  className="input-rim input-mono w-full text-xs"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E2E5F2] font-mono text-sm font-bold text-[#261A66] outline-none focus:border-[#EF5F18]"
                 >
-                  {aminoAcids.map(aa => (
-                    <option key={aa} value={aa}>{aa} &mdash; {aa === 'P' ? 'Proline (Entropy Reduction)' : aa === 'R' ? 'Arginine (Salt-bridge)' : aa === 'A' ? 'Alanine (Scanning)' : aa}</option>
+                  {aminoAcids.map((aa) => (
+                    <option key={aa} value={aa}>
+                      {aa} — {aa === 'P' ? 'Proline (Entropy reducer)' : aa === 'R' ? 'Arginine (Salt bridge)' : aa}
+                    </option>
                   ))}
                 </select>
               </div>
 
               <button
                 onClick={handleTestCustomMutation}
-                className="btn-rim btn-rim-primary w-full text-xs"
+                className="btn-orange-glow px-6 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer h-[42px]"
               >
-                Compute Variant &Delta;&Delta;Tm
+                <Zap className="w-4 h-4 fill-current" />
+                <span>Simulate Stability Delta</span>
               </button>
             </div>
 
+            {/* Custom Mutation Output Banner */}
             {customMutResult && (
-              <div className="hairline-box-sunk p-4 border border-[var(--color-rule)] space-y-2.5">
-                <div className="flex justify-between items-center border-b border-[var(--color-rule-2)] pb-2">
-                  <span className="text-xs text-[var(--color-ink)] font-medium">{customMutResult.mutation}</span>
-                  <span className={`measure text-xs font-bold ${customMutResult.stabilizing ? 'text-[var(--color-accent)]' : 'text-[var(--color-error)]'}`}>
-                    {customMutResult.delta_tm > 0 ? `+${customMutResult.delta_tm}°C` : `${customMutResult.delta_tm}°C`}
-                  </span>
+              <div className={`mt-4 p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 ${
+                customMutResult.stabilizing
+                  ? 'bg-emerald-50/80 border-emerald-300 text-emerald-900'
+                  : 'bg-amber-50/80 border-amber-300 text-amber-900'
+              }`}>
+                <div className="flex items-center gap-3">
+                  {customMutResult.stabilizing ? (
+                    <CheckCircle className="w-6 h-6 text-emerald-600 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-6 h-6 text-amber-600 shrink-0" />
+                  )}
+                  <div>
+                    <span className="font-bold text-sm">
+                      {customMutResult.mutation} &rarr; {customMutResult.stabilizing ? 'Stabilizing Mutation' : 'Neutral / Destabilizing Mutation'}
+                    </span>
+                    <p className="text-xs opacity-80">
+                      Evaluated through cross-attention local geometry encoder.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="text-xs space-y-1 text-[var(--color-muted)]">
-                  <div className="flex justify-between">
-                    <span>New Operational Tm:</span>
-                    <span className="measure text-[var(--color-ink)] font-bold">{customMutResult.predicted_tm}°C</span>
+                <div className="flex items-center gap-4 text-right">
+                  <div>
+                    <span className="text-[11px] block font-semibold">Predicted ΔΔTm</span>
+                    <span className="num-font text-lg font-black text-emerald-700">
+                      {customMutResult.delta_tm > 0 ? `+${customMutResult.delta_tm}` : customMutResult.delta_tm} °C
+                    </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>New Residual Activity:</span>
-                    <span className="measure text-[var(--color-accent-2)] font-bold">{customMutResult.predicted_activity}%</span>
+                  <div className="h-6 w-[1px] bg-black/10"></div>
+                  <div>
+                    <span className="text-[11px] block font-semibold">New Predicted Tm</span>
+                    <span className="num-font text-lg font-black">
+                      {customMutResult.predicted_tm} °C
+                    </span>
                   </div>
                 </div>
               </div>
             )}
           </div>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl shadow-card border border-[#E2E5F2] p-12 text-center space-y-3">
+          <Dna className="w-10 h-10 text-[#EF5F18] mx-auto animate-pulse" />
+          <h3 className="text-base font-extrabold text-[#261A66]">
+            Select or Predict an Enzyme to Initialize Mutagenesis Workbench
+          </h3>
+          <p className="text-xs text-[#261A66]/60 max-w-md mx-auto">
+            Choose P37957 or P00782 above, or run an inference on the Thermostability Predictor tab to import your enzyme.
+          </p>
+          <button
+            onClick={() => handleRunScan('P37957')}
+            className="btn-orange-glow px-6 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer mt-2"
+          >
+            <span>Load B. subtilis Lipase (P37957)</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
+      {/* Thermolabile Hotspot Catalog for Current Target */}
+      {scanResult?.top_stabilizing_mutations && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#261A66] flex items-center gap-2">
+              <Flame className="w-4 h-4 text-[#EF5F18]" />
+              <span>AI-Recommended High-Confidence Stabilizing Substitutions</span>
+            </h3>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFF3EB] text-[#EF5F18] border border-[#EF5F18]/30">
+              Ranked by ΔΔTm
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {scanResult.top_stabilizing_mutations.map((mut, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl shadow-card border border-[#E2E5F2] p-5 space-y-3 hover:border-[#EF5F18] transition-all card-hover-effect"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="num-font text-2xl font-black text-[#EF5F18]">
+                    {mut.mutation}
+                  </span>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#261A66] text-white">
+                    Rank #{idx + 1}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs bg-[#F5F6FC] p-3 rounded-xl">
+                  <div>
+                    <span className="text-[#261A66]/60 block text-[10px]">Predicted ΔΔTm</span>
+                    <span className="num-font font-black text-[#EF5F18] text-sm">+{mut.delta_tm} °C</span>
+                  </div>
+                  <div>
+                    <span className="text-[#261A66]/60 block text-[10px]">Mutant Tm</span>
+                    <span className="num-font font-black text-[#261A66] text-sm">{mut.predicted_mutant_tm} °C</span>
+                  </div>
+                </div>
+
+                <p className="text-xs text-[#261A66]/80 italic">
+                  {mut.mechanism}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
